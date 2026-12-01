@@ -108,12 +108,12 @@
 		<dependency>
 			<groupId>org.dhatim</groupId>
 			<artifactId>fastexcel-reader</artifactId>
-			<version>0.20.2</version>
+			<version>0.20.3</version>
 		</dependency>
 		<dependency>
 			<groupId>org.dhatim</groupId>
 			<artifactId>fastexcel</artifactId>
-			<version>0.20.2</version>
+			<version>0.20.3</version>
 		</dependency>
 	</dependencies>
 
