@@ -144,7 +144,7 @@
 
         <rune.dsl.version>9.99.0</rune.dsl.version>
         <junit.version>5.8.1</junit.version>
-        <rosetta.bundle.version>11.148.5</rosetta.bundle.version>
+        <rosetta.bundle.version>11.149.0</rosetta.bundle.version>
 
         <xtext.version>2.38.0</xtext.version>
 
