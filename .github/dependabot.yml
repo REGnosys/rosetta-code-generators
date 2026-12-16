@@ -17,32 +17,24 @@ updates:
       - java
     # Rune artifacts are bumped deliberately as part of release
     # coordination, not by a bot.
-    # xtext, xtend, jackson, and guava are kept off minor/major bumps
-    # entirely - only patch updates are allowed through, and standalone
-    # rather than grouped.
+    # Versions managed by org.finos.rune:rune-bom (and the Xtend and slf4j
+    # artifacts that must match them) are bumped in the DSL and arrive here
+    # with rune.dsl.version, so a bot must not move them separately.
     ignore:
       - dependency-name: com.regnosys*
       - dependency-name: org.finos.rune*
       - dependency-name: org.eclipse.xtext*
-        update-types:
-          - version-update:semver-major
-          - version-update:semver-minor
       - dependency-name: org.eclipse.xtend*
-        update-types:
-          - version-update:semver-major
-          - version-update:semver-minor
+      - dependency-name: org.eclipse.emf*
       - dependency-name: com.fasterxml.jackson*
-        update-types:
-          - version-update:semver-major
-          - version-update:semver-minor
       - dependency-name: com.google.guava:guava
-        update-types:
-          - version-update:semver-major
-          - version-update:semver-minor
-      # Guice stays on major version 6 - minor/patch updates are fine.
       - dependency-name: com.google.inject*
-        update-types:
-          - version-update:semver-major
+      - dependency-name: org.junit*
+      - dependency-name: org.mockito*
+      - dependency-name: org.hamcrest*
+      - dependency-name: ch.qos.logback*
+      - dependency-name: org.slf4j*
+      - dependency-name: org.codehaus.plexus:plexus-utils
       # 3.x is a breaking rewrite of the validator API (and pulls in a
       # Jackson-3-based databind) - minor/patch updates are fine.
       - dependency-name: com.networknt:json-schema-validator
@@ -52,11 +44,8 @@ updates:
     # individually so they get read properly.
     groups:
       maven-minor-and-patch:
-        exclude-patterns:
-          - org.eclipse.xtext*
-          - org.eclipse.xtend*
-          - com.fasterxml.jackson*
-          - com.google.guava:guava
+        patterns:
+          - "*"
         update-types:
           - minor
           - patch
