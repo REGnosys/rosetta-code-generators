@@ -142,7 +142,7 @@
         <gpg.passphrase>configured-by-release-profile</gpg.passphrase>
         <stagingTimeoutInMinutes>20</stagingTimeoutInMinutes>
 
-        <rune.dsl.version>10.17.2</rune.dsl.version>
+        <rune.dsl.version>10.17.3</rune.dsl.version>
         <rosetta.bundle.version>12.35.0</rosetta.bundle.version>
 
         <xtext.version>2.38.0</xtext.version>
@@ -245,19 +245,9 @@
 
             <dependency>
                 <groupId>org.finos.rune</groupId>
-                <artifactId>rune-lang</artifactId>
-                <version>${rune.dsl.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.finos.rune</groupId>
                 <artifactId>rune-testing</artifactId>
                 <version>${rune.dsl.version}</version>
                 <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.finos.rune</groupId>
-                <artifactId>rune-runtime</artifactId>
-                <version>${rune.dsl.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.finos.rune-common</groupId>
