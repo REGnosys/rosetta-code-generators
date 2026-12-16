@@ -142,9 +142,9 @@
         <gpg.passphrase>configured-by-release-profile</gpg.passphrase>
         <stagingTimeoutInMinutes>20</stagingTimeoutInMinutes>
 
-        <rune.dsl.version>9.99.0</rune.dsl.version>
+        <rune.dsl.version>9.99.2</rune.dsl.version>
         <junit.version>5.8.1</junit.version>
-        <rosetta.bundle.version>11.149.0</rosetta.bundle.version>
+        <rosetta.bundle.version>11.150.0</rosetta.bundle.version>
 
         <xtext.version>2.38.0</xtext.version>
 
@@ -254,19 +254,9 @@
 
             <dependency>
                 <groupId>org.finos.rune</groupId>
-                <artifactId>rune-lang</artifactId>
-                <version>${rune.dsl.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.finos.rune</groupId>
                 <artifactId>rune-testing</artifactId>
                 <version>${rune.dsl.version}</version>
                 <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.finos.rune</groupId>
-                <artifactId>rune-runtime</artifactId>
-                <version>${rune.dsl.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.regnosys</groupId>
