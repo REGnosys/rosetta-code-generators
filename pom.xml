@@ -145,8 +145,10 @@
         <rune.dsl.version>10.17.3</rune.dsl.version>
         <rosetta.bundle.version>12.35.0</rosetta.bundle.version>
 
+        <!-- Not set by rune-bom: update by hand to match its Xtext version when rune.dsl.version changes -->
         <xtext.version>2.38.0</xtext.version>
 
+        <!-- Not set by rune-bom: update by hand to match its slf4j-api version when rune.dsl.version changes -->
         <slf4j.version>2.0.20</slf4j.version>
 
         <!-- CVE fixes for transitive dependencies pulled in below their patched versions -->
@@ -208,30 +210,9 @@
             </dependency>
             <dependency>
                 <groupId>org.eclipse.xtext</groupId>
-                <artifactId>org.eclipse.xtext</artifactId>
-                <version>${xtext.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.xtext</groupId>
                 <artifactId>org.eclipse.xtext.xbase.testing</artifactId>
                 <version>${xtext.version}</version>
                 <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.xtext</groupId>
-                <artifactId>org.eclipse.xtext.testing</artifactId>
-                <version>${xtext.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.xtext</groupId>
-                <artifactId>org.eclipse.xtext.util</artifactId>
-                <version>${xtext.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>ch.qos.reload4j</groupId>
-                        <artifactId>reload4j</artifactId>
-                    </exclusion>
-                </exclusions>
             </dependency>
             <!-- xtext END -->
 
