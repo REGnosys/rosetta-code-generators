@@ -145,8 +145,10 @@
         <rune.dsl.version>10.17.3</rune.dsl.version>
         <rosetta.bundle.version>12.35.0</rosetta.bundle.version>
 
+        <!-- Not set by rune-bom: update by hand to match its Xtext version when rune.dsl.version changes -->
         <xtext.version>2.38.0</xtext.version>
 
+        <!-- Not set by rune-bom: update by hand to match its slf4j-api version when rune.dsl.version changes -->
         <slf4j.version>2.0.20</slf4j.version>
 
         <!-- CVE fixes for transitive dependencies pulled in below their patched versions -->

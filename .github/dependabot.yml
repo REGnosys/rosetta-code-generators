@@ -17,15 +17,21 @@ updates:
       - java
     # Rune artifacts are bumped deliberately as part of release
     # coordination, not by a bot.
-    # Versions managed by org.finos.rune:rune-bom (and the Xtend and slf4j
-    # artifacts that must match them) are bumped in the DSL and arrive here
-    # with rune.dsl.version, so a bot must not move them separately.
+    # Versions managed by org.finos.rune:rune-bom are bumped in the DSL and
+    # arrive here with rune.dsl.version, so a bot must not move them
+    # separately. This also stops Dependabot's security PRs for them, so make
+    # those fixes in the DSL. If one has to be pinned here before the DSL
+    # release, remove the pin by hand afterwards.
+    # The Xtend and slf4j bridge versions in the poms are not in the BOM.
+    # They must match it, so update them here by hand, both when
+    # rune.dsl.version changes and for their own security fixes.
     ignore:
       - dependency-name: com.regnosys*
       - dependency-name: org.finos.rune*
       - dependency-name: org.eclipse.xtext*
       - dependency-name: org.eclipse.xtend*
       - dependency-name: org.eclipse.emf*
+      - dependency-name: org.eclipse.jdt*
       - dependency-name: com.fasterxml.jackson*
       - dependency-name: com.google.guava:guava
       - dependency-name: com.google.inject*
