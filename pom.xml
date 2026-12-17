@@ -208,30 +208,9 @@
             </dependency>
             <dependency>
                 <groupId>org.eclipse.xtext</groupId>
-                <artifactId>org.eclipse.xtext</artifactId>
-                <version>${xtext.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.xtext</groupId>
                 <artifactId>org.eclipse.xtext.xbase.testing</artifactId>
                 <version>${xtext.version}</version>
                 <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.xtext</groupId>
-                <artifactId>org.eclipse.xtext.testing</artifactId>
-                <version>${xtext.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.eclipse.xtext</groupId>
-                <artifactId>org.eclipse.xtext.util</artifactId>
-                <version>${xtext.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>ch.qos.reload4j</groupId>
-                        <artifactId>reload4j</artifactId>
-                    </exclusion>
-                </exclusions>
             </dependency>
             <!-- xtext END -->
 
