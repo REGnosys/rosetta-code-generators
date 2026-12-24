@@ -25,7 +25,7 @@ steps:
     title: Setup Maven settings
     image: alpine
     commands:
-      - cf_export MVN_CLI_OPT="-Dmaven.repo.local=\"${{CF_VOLUME_PATH}}/${{CF_REPO_NAME}}_m2/repository\" -s ${{CF_VOLUME_PATH}}/${{CF_REPO_NAME}}/settings.xml"
+      - cf_export MVN_CLI_OPT="-Dmaven.repo.local=\"${{CF_VOLUME_PATH}}/${{CF_REPO_NAME}}_m2/repository\" -s ${{CF_VOLUME_PATH}}/${{CF_REPO_NAME}}/settings.xml -Daether.remoteRepositoryFilter.groupId=true -Daether.remoteRepositoryFilter.groupId.basedir=${{CF_VOLUME_PATH}}/${{CF_REPO_NAME}}/.mvn/repository-filters"
 
   TagReleaseName:
     title: Setup RELEASE_NAME variable with tag
@@ -37,6 +37,7 @@ steps:
           releaseNameNotDefined: "${{TAG_REPO}} == true"
     commands:
       - cf_export RELEASE_NAME=${{TAG_NAME}}
+      - cf_export CENTRAL_WAIT_UNTIL=PUBLISHED
 
   BranchReleaseName:
     title: Setup RELEASE_NAME variable with branch name
@@ -48,6 +49,7 @@ steps:
           releaseNameNotDefined: "${{TAG_REPO}} == false"
     commands:
       - cf_export RELEASE_NAME=${{GLOBAL_RELEASE_VERSION}}.${{CF_BRANCH_TAG_NORMALIZED}}-SNAPSHOT
+      - cf_export CENTRAL_WAIT_UNTIL=VALIDATED
 
   ReleaseProperties:
     title: Setup release build
@@ -100,7 +102,7 @@ steps:
       - export CI_DEPLOY_PASSWORD="${{CI_DEPLOY_PASSWORD}}"
       - export GPG_KEYNAME="${{GPG_KEYNAME}}"
       - export GPG_PASSPHRASE="${{GPG_PASSPHRASE}}"
-      - mvn -s settings.xml -U -B ${{MVN_CLI_OPT}} clean install org.sonatype.central:central-publishing-maven-plugin:0.7.0:publish -P release,regnosys
+      - mvn -s settings.xml -U -B ${{MVN_CLI_OPT}} clean install org.sonatype.central:central-publishing-maven-plugin:0.7.0:publish -DwaitUntil=${{CENTRAL_WAIT_UNTIL}} -P release,regnosys
 
   FailPipeline:
     stage: 'finalise'

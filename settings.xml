@@ -27,6 +27,28 @@
         </server>
     </servers>
     <profiles>
+        <!-- Our own releases come straight from Maven Central, because the proxy can
+             still answer 404 for them long after Central has them. The property also
+             turns on the filter in .mvn/repository-filters, which keeps every other
+             groupId on the proxy: Central has rate-limited us before. -->
+        <profile>
+            <id>central-direct</id>
+            <activation>
+                <property>
+                    <name>aether.remoteRepositoryFilter.groupId</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <repositories>
+                <repository>
+                    <id>central-direct</id>
+                    <url>https://repo1.maven.org/maven2</url>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                </repository>
+            </repositories>
+        </profile>
         <profile>
             <id>release</id>
             <activation>
